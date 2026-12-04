@@ -82,7 +82,7 @@ void displayChain(struct node *head){
 
 
 //Hash Table functions
-int generateHashKey(char st[]){
+int generatehashIndex(char st[]){
     int multiplier=31;
     int i=0;
     while(st[i]!='\0'){
@@ -98,26 +98,26 @@ int generateHashKey(char st[]){
     stUpr[i]='\0';
     i=0;
 
-    // int hashKey=0;
+    // int hashIndex=0;
     // while(stUpr[i]!='\0'){
     //     int ascii=(int)stUpr[i];
-    //     hashKey=hashKey+ascii;
+    //     hashIndex=hashIndex+ascii;
     //     i++;
     // }
-    // hashKey = hashKey%size;
-    // return hashKey
+    // hashIndex = hashIndex%size;
+    // return hashIndex
 
 
-    int key=0;
+    int hashIndex=0;
     int power=1;
     i=0;
     while(stUpr[i]!='\0'){
         int ascii=(int)stUpr[i];
-        key=(key+ascii*power)%size;
+        hashIndex=(hashIndex+ascii*power)%size;
         power=(power*multiplier)%size;
         i++;
     }
-    return key;
+    return hashIndex;
 }
 
 //hashTable
@@ -129,18 +129,18 @@ void initHashTable(){
 }
 
 void insert(char st[]){
-    int key = generateHashKey(st);
-    insertNodeStart(&hashTable[key],st);
+    int hashIndex = generatehashIndex(st);
+    insertNodeStart(&hashTable[hashIndex],st);
 }
 
 void delete(char st[]){
-    int key = generateHashKey(st);
-    deleteNodeByValue(&hashTable[key],st);
+    int hashIndex = generatehashIndex(st);
+    deleteNodeByValue(&hashTable[hashIndex],st);
 }
 
 int find(char st[]){
-    int key = generateHashKey(st);
-    return findNodeByValue(hashTable[key],st);
+    int hashIndex = generatehashIndex(st);
+    return findNodeByValue(hashTable[hashIndex],st);
 }
 
 void display(){
