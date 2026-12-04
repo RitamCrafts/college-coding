@@ -5,10 +5,10 @@
 #include <math.h>
 #include "sampleStrings.h"
 
-#define SIZE 100
+#define TABLE_SIZE 100
 #define STRING_SIZE 100
 
-int size=SIZE;
+int tableSize=TABLE_SIZE;
 int stSize=STRING_SIZE;
 
 struct node{
@@ -16,7 +16,7 @@ struct node{
     struct node* next;
 };//For the chaing LL thing that happens in collisions
 
-struct node* hashTable[SIZE];
+struct node* hashTable[TABLE_SIZE];
 
 
 
@@ -104,7 +104,7 @@ int generatehashIndex(char st[]){
     //     hashIndex=hashIndex+ascii;
     //     i++;
     // }
-    // hashIndex = hashIndex%size;
+    // hashIndex = hashIndex%tableSize;
     // return hashIndex
 
 
@@ -113,8 +113,8 @@ int generatehashIndex(char st[]){
     i=0;
     while(stUpr[i]!='\0'){
         int ascii=(int)stUpr[i];
-        hashIndex=(hashIndex+ascii*power)%size;
-        power=(power*multiplier)%size;
+        hashIndex=(hashIndex+ascii*power)%tableSize;
+        power=(power*multiplier)%tableSize;
         i++;
     }
     return hashIndex;
@@ -123,7 +123,7 @@ int generatehashIndex(char st[]){
 //hashTable
 void initHashTable(){
     int i = 0;
-    for(i=0;i<size;i++){
+    for(i=0;i<tableSize;i++){
         hashTable[i]=NULL;
     }
 }
@@ -145,14 +145,14 @@ int find(char st[]){
 
 void display(){
     int i=0;
-    for(i=0;i<size;i++){
+    for(i=0;i<tableSize;i++){
         displayChain(hashTable[i]);
     }
 }
 
 void displayAllChains(){
     int i=0;
-    for(i=0;i<size;i++){
+    for(i=0;i<tableSize;i++){
         if(hashTable[i]!=NULL){
             printf("Chain %d:\n",i);
             displayChain(hashTable[i]);
@@ -169,7 +169,7 @@ int main(){
     initHashTable();
     int op,i,count;
     while(1){
-        printf("\n\nHASH TABLE MENU\n1.Insert string:\n2.Delete string:\n3.Find string\n4.Display all\n5.Display collision chains\n6.Use a sample string dataset with 2000 strings\n7.Exit\n");
+        printf("\n\n---HASH TABLE MENU---\n1.Insert string\n2.Delete string\n3.Find string\n4.Display all\n5.Display collision chains\n6.Use a sample string dataset with 2000 strings\n7.Exit\n");
         printf("Enter your choice:");
         scanf("%d",&op);
         getchar();
