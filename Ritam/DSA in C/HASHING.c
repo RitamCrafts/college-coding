@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include <math.h>
+#include "sampleStrings.h"
 
 #define SIZE 100
 #define STRING_SIZE 100
@@ -82,7 +83,7 @@ void displayChain(struct node *head){
 
 //Hash Table functions
 int generateHashKey(char st[]){
-    int multiplier=5;
+    int multiplier=31;
     int i=0;
     while(st[i]!='\0'){
         i++;
@@ -166,9 +167,9 @@ void displayAllChains(){
 
 int main(){
     initHashTable();
-    int op;
+    int op,i,count;
     while(1){
-        printf("\n\nHASH TABLE MENU\n1.Insert string:\n2.Delete string:\n3.Find string\n4.Display all\n5. Display collision chains\n6.Exit\n");
+        printf("\n\nHASH TABLE MENU\n1.Insert string:\n2.Delete string:\n3.Find string\n4.Display all\n5.Display collision chains\n6.Use a sample string dataset with 2000 strings\n7.Exit\n");
         printf("Enter your choice:");
         scanf("%d",&op);
         getchar();
@@ -208,7 +209,24 @@ int main(){
                 printf("All active collision chains:\n");
                 displayAllChains();
                 break;
+            
             case 6:
+                printf("How many sample strings to load (1-%d): ",
+                    SAMPLE_STRING_COUNT);
+
+                scanf("%d", &count);
+                getchar();
+                if(count < 1 || count > SAMPLE_STRING_COUNT){
+                    printf("Invalid count.\n");
+                    break;
+                }
+                for(i = 0; i < count; i++){
+                    insert((char *)sampleStrings[i]);
+                }
+                printf("%d sample strings loaded.\n", count);
+                break;
+            
+            case 7:
                 return 0;
             default:
                 printf("Invalid choice\n");
