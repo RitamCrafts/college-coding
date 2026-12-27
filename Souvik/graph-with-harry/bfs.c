@@ -5,15 +5,9 @@
 #define MAX_SIZE 1000
 
 struct Queue{
-    int front;
-    int rear;
+    int front,rear;
     int arr[MAX_SIZE];
 };
-
-void init(struct Queue *q){
-    q->front = -1;
-    q->rear = -1;
-}
 
 bool isEmpty(struct Queue *q){
     return q->front == -1;
@@ -25,16 +19,18 @@ bool isFull(struct Queue *q){
 
 void enQueue(struct Queue *q, int val){
     if(isFull(q)){
-        printf("Queue full.\n");
+        printf("Queue is Full.\n");
         return;
     }
 
-    if(q->front == -1){
+    if(isEmpty(q)){
         q->front = 0;
     }
 
     q->rear++;
     q->arr[q->rear] = val;
+
+
 }
 
 int deQueue(struct Queue *q){
@@ -44,10 +40,11 @@ int deQueue(struct Queue *q){
     }
 
     int poppedElement = q->arr[q->front];
-
     if(q->front == q->rear){
-        init(q);
+        q->front = -1;
+        q->rear = -1;
     }
+
     else{
         q->front++;
     }
@@ -55,7 +52,7 @@ int deQueue(struct Queue *q){
     return poppedElement;
 }
 
-void initGraph(int v, int adj[v][v]){
+void initGrpah(int v, int adj[v][v]){
     for(int i = 0; i<v; i++){
         for(int j = 0; j<v; j++){
             adj[i][j] = 0;
@@ -63,8 +60,15 @@ void initGraph(int v, int adj[v][v]){
     }
 }
 
-void addEdge(int v, int adj[v][v],int i, int j, int isDirected){
-    if(isDirected != 0 && isDirected != 1) return;
+void addEdge(int v, int i, int j, int adj[v][v],int isDirected){
+    if (i < 0 || i >= v || j < 0 || j >= v) {
+        printf("Invalid edge vertices (%d, %d).\n", i, j);
+        return;
+    }
+    if(isDirected != 0 && isDirected != 1){
+        return;
+    }
+
     if(isDirected == 1){
         adj[i][j] = 1;
     }else{
@@ -75,8 +79,11 @@ void addEdge(int v, int adj[v][v],int i, int j, int isDirected){
 
 void bfs(int start, int v, int adj[v][v]){
     struct Queue *q = malloc(sizeof(struct Queue));
-    init(q);
+    q->front= -1;
+    q->rear = -1;
+
     int visited[v];
+
     for(int i = 0; i<v; i++){
         visited[i] = 0;
     }
@@ -101,24 +108,26 @@ int main(){
     int v,e;
     int source,dest;
     int isDirected;
-    printf("Enter Total no of vertices and edges: ");
+    printf("Enter no of vertices and edges: ");
     scanf("%d %d",&v,&e);
-    int adj[v][v];
-    initGraph(v,adj);
 
-    printf("Enter Directness status: ");
+    int adj[v][v];
+
+    initGrpah(v,adj);
+
+    printf("Enter directed status(0/1): ");
     scanf("%d",&isDirected);
     for(int i = 0; i<e; i++){
         printf("Enter Source and dest: ");
         scanf("%d %d",&source,&dest);
-        addEdge(v,adj,source,dest,isDirected);
+        addEdge(v,source,dest,adj,isDirected);
     }
 
     int start;
-    printf("Enter Start Vertex: ");
+    printf("Enter Start: ");
     scanf("%d",&start);
     printf("BFS: \n");
     bfs(start,v,adj);
-    printf("\n");
+
     return 0;
 }
